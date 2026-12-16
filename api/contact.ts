@@ -151,7 +151,7 @@ export async function processContactRequest(
     return res.status(429).json({
       ok: false,
       code: 'RATE_LIMITED',
-      error: 'Too many messages sent recently. Please wait a few minutes or chat directly on WhatsApp.',
+      error: 'Too many messages sent recently. Please wait a few minutes or email engineerbesong@gmail.com directly.',
     });
   }
 
@@ -214,8 +214,7 @@ export async function processContactRequest(
       return res.status(502).json({
         ok: false,
         code: 'AUTH_ERROR',
-        error:
-          'WiseWap API authentication failed. Please email engineerbesong@gmail.com or chat directly on WhatsApp.',
+        error: 'WiseWap API authentication failed. Please email engineerbesong@gmail.com directly.',
       });
     }
 
@@ -225,7 +224,7 @@ export async function processContactRequest(
         code: 'SESSION_OFFLINE',
         error:
           upstreamDetail ||
-          'WhatsApp session is currently offline. Please email engineerbesong@gmail.com or chat directly on WhatsApp.',
+          'Notification session is currently offline. Please email engineerbesong@gmail.com directly.',
       });
     }
 
@@ -234,22 +233,20 @@ export async function processContactRequest(
       code: 'UPSTREAM_ERROR',
       error: `Unable to deliver via WiseWap right now (HTTP ${upstream.status}${
         upstreamDetail ? `: ${upstreamDetail}` : ''
-      }). Please email engineerbesong@gmail.com or chat directly on WhatsApp.`,
+      }). Please email engineerbesong@gmail.com directly.`,
     });
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {
       return res.status(504).json({
         ok: false,
         code: 'TIMEOUT',
-        error:
-          'WiseWap delivery timed out. Please email engineerbesong@gmail.com or chat directly on WhatsApp.',
+        error: 'WiseWap delivery timed out. Please email engineerbesong@gmail.com directly.',
       });
     }
     return res.status(502).json({
       ok: false,
       code: 'NETWORK_ERROR',
-      error:
-        'Network error reaching WiseWap. Please email engineerbesong@gmail.com or chat directly on WhatsApp.',
+      error: 'Network error reaching WiseWap. Please email engineerbesong@gmail.com directly.',
     });
   } finally {
     clearTimeout(timeoutId);

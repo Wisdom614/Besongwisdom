@@ -427,7 +427,8 @@ export function Act7Contact() {
               01 // DIRECT CHANNELS
             </span>
             <p className="contact-panel-sub">
-              Reach out by email, start a direct WhatsApp chat, or connect across my active profiles.
+              Reach out directly by email, send a message through the form, or connect across my
+              profiles.
             </p>
           </div>
 
@@ -464,7 +465,7 @@ export function Act7Contact() {
               </span>
             </a>
 
-            {/* WhatsApp, LinkedIn, GitHub Rows */}
+            {/* LinkedIn & GitHub Rows */}
             {PROFILE.contact.socials.map((item) =>
               item.url ? (
                 <a
@@ -509,14 +510,13 @@ export function Act7Contact() {
               02 // SEND A MESSAGE
             </span>
             <p className="contact-panel-sub">
-              Submissions route securely through our WiseWap backend to notify Besong directly on
-              WhatsApp.
+              Submissions route securely through my WiseWap backend for instant notification.
             </p>
           </div>
 
           {submitPhase === 'delivered' && deliveredSnapshot ? (
             <div className="contact-confirmation" role="status" aria-live="polite">
-              <span className="pill-telemetry">SENT TO WHATSAPP VIA WISEWAP ✓</span>
+              <span className="pill-telemetry">MESSAGE DELIVERED VIA WISEWAP ✓</span>
               <h3
                 className="font-serif-editorial"
                 style={{ fontStyle: 'italic', fontSize: 'clamp(1.6rem, 2.8vw, 2.3rem)', lineHeight: 1.1 }}
@@ -525,7 +525,7 @@ export function Act7Contact() {
               </h3>
               <p style={{ fontSize: 'var(--text-body)', color: 'rgba(234,230,220,0.92)', lineHeight: 1.68 }}>
                 Your message regarding <strong style={{ color: 'var(--ink-bone)' }}>“{deliveredSnapshot.subject}”</strong>{' '}
-                has been delivered directly to my WhatsApp via WiseWap. I will reply soon via{' '}
+                has been delivered directly via WiseWap. I will reply soon via{' '}
                 {PROFILE.contact.email}.
               </p>
 
@@ -579,15 +579,6 @@ export function Act7Contact() {
                       style={{ color: 'var(--signal-sulfur)', textDecoration: 'underline' }}
                     >
                       OPEN PREPARED EMAIL ({PROFILE.contact.email.toUpperCase()}) ↗
-                    </a>
-                    <a
-                      href={PROFILE.contact.whatsappUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-mono-telemetry"
-                      style={{ color: 'var(--ink-bone)', textDecoration: 'underline' }}
-                    >
-                      CHAT ON WHATSAPP ↗
                     </a>
                   </div>
                 </div>
@@ -779,7 +770,7 @@ export function Act7Contact() {
                       rel="noreferrer"
                       className="footer-link font-mono-telemetry"
                     >
-                      {s.id === 'whatsapp' ? 'Chat on WhatsApp ↗' : `${s.label} ↗`}
+                      {s.label} ↗
                     </a>
                   ) : (
                     <span className="font-mono-telemetry" style={{ color: 'rgba(168, 164, 155, 0.55)' }}>
@@ -809,7 +800,7 @@ export function Act7Contact() {
           width: 100%;
           background-color: var(--bg-void);
           color: var(--ink-bone);
-          padding: clamp(4.5rem, 9vh, 7rem) var(--gutter) clamp(4.8rem, 8vh, 6rem);
+          padding: clamp(4.5rem, 9vh, 7rem) var(--gutter) clamp(6.2rem, 11vh, 7.8rem);
           display: flex;
           flex-direction: column;
           gap: clamp(2.5rem, 5vh, 4rem);

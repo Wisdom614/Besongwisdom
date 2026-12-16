@@ -1,5 +1,5 @@
 export interface SocialLinkItem {
-  id: 'whatsapp' | 'linkedin' | 'github';
+  id: 'linkedin' | 'github';
   label: string;
   handle: string;
   actionLabel: string;
@@ -9,12 +9,10 @@ export interface SocialLinkItem {
 
 /**
  * Edit your real contact details & social URLs in this single block.
- * Leave LinkedIn or GitHub as '' until ready — the UI will never invent URLs.
+ * Leave LinkedIn as '' until ready — the UI will never invent URLs.
  */
 const CONTACT_CONFIG = {
   email: 'engineerbesong@gmail.com',
-  whatsappNumber: '+237 671 657 357',
-  whatsappUrl: 'https://wa.me/237671657357',
   /** Example: 'https://linkedin.com/in/your-profile' */
   linkedinUrl: '',
   githubUrl: 'https://github.com/Wisdom614',
@@ -95,21 +93,11 @@ export const PROFILE = {
   },
   contact: {
     email: CONTACT_CONFIG.email,
-    whatsappNumber: CONTACT_CONFIG.whatsappNumber,
-    whatsappUrl: CONTACT_CONFIG.whatsappUrl,
     linkedinUrl: CONTACT_CONFIG.linkedinUrl,
     githubUrl: CONTACT_CONFIG.githubUrl,
     web3formsAccessKey: CONTACT_CONFIG.web3formsAccessKey,
     formEndpoint: CONTACT_CONFIG.formEndpoint,
     socials: [
-      {
-        id: 'whatsapp',
-        label: 'WhatsApp',
-        handle: CONTACT_CONFIG.whatsappNumber,
-        actionLabel: 'CHAT ON WHATSAPP ↗',
-        url: CONTACT_CONFIG.whatsappUrl,
-        placeholderHint: 'Set whatsappUrl in src/data/profile.ts',
-      },
       {
         id: 'linkedin',
         label: 'LinkedIn',

@@ -78,11 +78,11 @@ export async function deliverContactMessage(
   const endpoint = config.formEndpoint?.trim() ?? '';
   const accessKey = config.web3formsAccessKey?.trim() ?? '';
 
-  if (!endpoint && !accessKey) {
+    if (!endpoint && !accessKey) {
     return {
       status: 'not_configured',
       detail:
-        'Contact delivery endpoint is not configured. Add WISEWAP_API_KEY in Vercel or send directly via WhatsApp or email below.',
+        'Contact delivery endpoint is not configured. Add WISEWAP_API_KEY in Vercel or email engineerbesong@gmail.com directly below.',
     };
   }
 
@@ -135,7 +135,7 @@ export async function deliverContactMessage(
         status: 'not_configured',
         detail:
           data.error ||
-          'WiseWap server credentials are not configured yet on the backend. Use email or direct WhatsApp chat below.',
+          'WiseWap server credentials are not configured yet on the backend. Please email engineerbesong@gmail.com directly below.',
       };
     }
 
@@ -161,24 +161,24 @@ export async function deliverContactMessage(
         status: 'error',
         detail:
           rawMessage ||
-          `Delivery unavailable right now (HTTP ${response.status}). Your message is preserved—please use email or WhatsApp below.`,
+          `Delivery unavailable right now (HTTP ${response.status}). Your message is preserved—please email engineerbesong@gmail.com below.`,
       };
     }
 
     return {
       status: 'delivered',
-      detail: rawMessage || 'Message delivered to Besong via WiseWap WhatsApp.',
+      detail: rawMessage || 'Message delivered to Besong via WiseWap.',
     };
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {
       return {
         status: 'error',
-        detail: 'Request timed out. Your message is preserved—please use email or WhatsApp below.',
+        detail: 'Request timed out. Your message is preserved—please email engineerbesong@gmail.com below.',
       };
     }
     return {
       status: 'error',
-      detail: 'Network error while reaching the contact backend. Please use email or WhatsApp below.',
+      detail: 'Network error while reaching the contact backend. Please email engineerbesong@gmail.com below.',
     };
   } finally {
     globalThis.clearTimeout(timeoutId);
