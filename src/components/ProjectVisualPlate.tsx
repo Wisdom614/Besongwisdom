@@ -30,9 +30,11 @@ export function ProjectVisualPlate({
         className={className}
         onError={() => setImgError(true)}
         style={{
+          display: 'block',
           width: '100%',
           height: '100%',
           objectFit: 'cover',
+          filter: 'contrast(1.05) brightness(0.92)',
           ...style,
         }}
       />

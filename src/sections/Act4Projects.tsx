@@ -412,14 +412,14 @@ export function Act4Projects({ onSelectProject }: Act4ProjectsProps) {
           align-items: center;
           justify-content: space-between;
           gap: 1.5rem;
-          padding: 4.6rem var(--gutter) 1rem;
+          padding: 3.8rem var(--gutter) 0.55rem;
           z-index: 5;
         }
         .proj-track {
           display: flex;
           align-items: center;
           gap: clamp(6rem, 11vw, 12rem);
-          padding: 1.25rem var(--gutter) clamp(4.8rem, 8.5vh, 5.8rem);
+          padding: 0.75rem var(--gutter) clamp(4.6rem, 8.5vh, 5.4rem);
           width: max-content;
           will-change: transform;
         }
@@ -468,18 +468,18 @@ export function Act4Projects({ onSelectProject }: Act4ProjectsProps) {
         }
         .proj-frame--monolith {
           width: 100%;
-          height: clamp(245px, 38vh, 405px);
+          height: clamp(205px, 32vh, 360px);
           border-radius: 4px;
         }
 
         .proj-card--anamorphic {
           width: clamp(510px, 50vw, 740px);
           align-self: flex-end;
-          margin-top: 1.5vh;
+          margin-top: 0.5vh;
         }
         .proj-frame--anamorphic {
           width: 100%;
-          height: clamp(235px, 35vh, 365px);
+          height: clamp(200px, 30vh, 340px);
           border-radius: 4px;
         }
 
@@ -490,7 +490,7 @@ export function Act4Projects({ onSelectProject }: Act4ProjectsProps) {
         }
         .proj-frame--diptych {
           width: 100%;
-          height: clamp(240px, 36vh, 380px);
+          height: clamp(205px, 31vh, 350px);
           border-radius: 4px;
           overflow: visible;
           border: none;
@@ -518,10 +518,10 @@ export function Act4Projects({ onSelectProject }: Act4ProjectsProps) {
         }
 
         .proj-caption {
-          margin-top: 1.45rem;
+          margin-top: 1.05rem;
           display: flex;
           flex-direction: column;
-          gap: 0.6rem;
+          gap: 0.45rem;
         }
         .proj-caption-top {
           display: flex;
@@ -542,14 +542,14 @@ export function Act4Projects({ onSelectProject }: Act4ProjectsProps) {
         }
         .proj-briefs {
           display: grid;
-          gap: 0.5rem;
-          margin-top: 0.45rem;
-          padding-top: 0.7rem;
+          gap: 0.35rem;
+          margin-top: 0.3rem;
+          padding-top: 0.5rem;
           border-top: 1px solid rgba(234, 230, 220, 0.14);
         }
         .proj-brief-line {
-          font-size: 0.97rem;
-          line-height: 1.56;
+          font-size: 0.93rem;
+          line-height: 1.48;
           color: rgba(234, 230, 220, 0.92);
         }
         .proj-brief-label {
@@ -562,7 +562,7 @@ export function Act4Projects({ onSelectProject }: Act4ProjectsProps) {
           flex-wrap: wrap;
           align-items: center;
           gap: 0.5rem;
-          margin-top: 0.55rem;
+          margin-top: 0.4rem;
         }
         .proj-chip {
           padding: 0.3rem 0.68rem;
