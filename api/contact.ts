@@ -166,11 +166,13 @@ export async function processContactRequest(
   }
 
   const sessionId = (env.WISEWAP_SESSION_ID?.trim() || 'main').replace(/^\/+|\/+$/g, '');
-  const rawPhone = env.WISEWAP_NOTIFY_PHONE?.trim() || '237671657357';
-  const phone = rawPhone.replace(/\D/g, '');
+  const rawRecipient = env.WISEWAP_NOTIFY_PHONE?.trim() || '237671657357';
+  const jid = rawRecipient.includes('@')
+    ? rawRecipient
+    : `${rawRecipient.replace(/\D/g, '')}@s.whatsapp.net`;
   const baseUrl = (env.WISEWAP_API_BASE_URL?.trim() || 'https://wisewap.xyz').replace(/\/+$/, '');
 
-  const endpoint = `${baseUrl}/api/messages/${encodeURIComponent(sessionId)}/${encodeURIComponent(phone)}/send`;
+  const endpoint = `${baseUrl}/api/messages/${encodeURIComponent(sessionId)}/${jid}/send`;
   const text = buildWiseWapNotificationText({ name, email, subject, message });
 
   const controller = new AbortController();
@@ -181,11 +183,23 @@ export async function processContactRequest(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': apiKey,
+        'X-API-Key': apiKey,
       },
       signal: controller.signal,
-      body: JSON.stringify({ message: text }),
+      body: JSON.stringify({
+        message: { text },
+      }),
     });
+
+    const upstreamData = (await upstream.json().catch(() => null)) as
+      | { status?: boolean; message?: string; error?: string }
+      | null;
+    const upstreamDetail =
+      typeof upstreamData?.message === 'string'
+        ? upstreamData.message
+        : typeof upstreamData?.error === 'string'
+          ? upstreamData.error
+          : '';
 
     if (upstream.ok) {
       return res.status(200).json({
@@ -210,6 +224,7 @@ export async function processContactRequest(
         ok: false,
         code: 'SESSION_OFFLINE',
         error:
+          upstreamDetail ||
           'WhatsApp session is currently offline. Please email engineerbesong@gmail.com or chat directly on WhatsApp.',
       });
     }
@@ -217,7 +232,9 @@ export async function processContactRequest(
     return res.status(502).json({
       ok: false,
       code: 'UPSTREAM_ERROR',
-      error: `Unable to deliver via WiseWap right now (HTTP ${upstream.status}). Please email engineerbesong@gmail.com or chat directly on WhatsApp.`,
+      error: `Unable to deliver via WiseWap right now (HTTP ${upstream.status}${
+        upstreamDetail ? `: ${upstreamDetail}` : ''
+      }). Please email engineerbesong@gmail.com or chat directly on WhatsApp.`,
     });
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {

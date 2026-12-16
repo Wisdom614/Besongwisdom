@@ -1015,6 +1015,14 @@ export function Act7Contact() {
         .contact-input:focus {
           border-color: var(--signal-sulfur);
         }
+        .contact-input:-webkit-autofill,
+        .contact-input:-webkit-autofill:hover,
+        .contact-input:-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px #060607 inset;
+          -webkit-text-fill-color: #eae6dc;
+          caret-color: #eae6dc;
+          transition: background-color 5000s ease-in-out 0s;
+        }
         .contact-textarea {
           min-height: 124px;
           resize: vertical;
