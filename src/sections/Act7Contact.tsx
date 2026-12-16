@@ -509,15 +509,14 @@ export function Act7Contact() {
               02 // SEND A MESSAGE
             </span>
             <p className="contact-panel-sub">
-              {PROFILE.contact.web3formsAccessKey || PROFILE.contact.formEndpoint
-                ? `Messages from this form deliver directly to ${PROFILE.contact.email}.`
-                : `Write your message below — connect Web3Forms or Formspree in .env for instant in-page delivery to ${PROFILE.contact.email}, or launch your email client directly.`}
+              Submissions route securely through our WiseWap backend to notify Besong directly on
+              WhatsApp.
             </p>
           </div>
 
           {submitPhase === 'delivered' && deliveredSnapshot ? (
             <div className="contact-confirmation" role="status" aria-live="polite">
-              <span className="pill-telemetry">MESSAGE DELIVERED ✓</span>
+              <span className="pill-telemetry">SENT TO WHATSAPP VIA WISEWAP ✓</span>
               <h3
                 className="font-serif-editorial"
                 style={{ fontStyle: 'italic', fontSize: 'clamp(1.6rem, 2.8vw, 2.3rem)', lineHeight: 1.1 }}
@@ -526,7 +525,8 @@ export function Act7Contact() {
               </h3>
               <p style={{ fontSize: 'var(--text-body)', color: 'rgba(234,230,220,0.92)', lineHeight: 1.68 }}>
                 Your message regarding <strong style={{ color: 'var(--ink-bone)' }}>“{deliveredSnapshot.subject}”</strong>{' '}
-                has been sent to {PROFILE.contact.email}. I will reply as soon as I review it.
+                has been delivered directly to my WhatsApp via WiseWap. I will reply soon via{' '}
+                {PROFILE.contact.email}.
               </p>
 
               <div className="contact-confirm-actions">
@@ -567,7 +567,7 @@ export function Act7Contact() {
               {(submitPhase === 'error' || submitPhase === 'not_configured') && statusMessage && (
                 <div role="alert" className="contact-alert-banner">
                   <div className="font-mono-telemetry" style={{ color: 'var(--signal-sulfur)', marginBottom: '0.35rem' }}>
-                    {submitPhase === 'not_configured' ? 'MAIL PROVIDER NOT CONFIGURED YET' : 'DELIVERY NOTICE'}
+                    {submitPhase === 'not_configured' ? 'BACKEND CONFIGURATION REQUIRED' : 'DELIVERY NOTICE'}
                   </div>
                   <p style={{ fontSize: '0.94rem', color: 'var(--ink-bone)', lineHeight: 1.55 }}>
                     {statusMessage}

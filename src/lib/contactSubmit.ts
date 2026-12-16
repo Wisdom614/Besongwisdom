@@ -75,38 +75,38 @@ export async function deliverContactMessage(
   config: DeliveryConfig,
   fetchImpl: typeof fetch = fetch
 ): Promise<DeliveryResult> {
-  const accessKey = config.web3formsAccessKey?.trim() ?? '';
   const endpoint = config.formEndpoint?.trim() ?? '';
+  const accessKey = config.web3formsAccessKey?.trim() ?? '';
 
-  if (!accessKey && !endpoint) {
+  if (!endpoint && !accessKey) {
     return {
       status: 'not_configured',
       detail:
-        'In-page delivery is waiting for a mail provider key in .env (VITE_WEB3FORMS_ACCESS_KEY or VITE_FORMSPREE_ENDPOINT). You can send your prepared message right now via email or WhatsApp below.',
+        'Contact delivery endpoint is not configured. Add WISEWAP_API_KEY in Vercel or send directly via WhatsApp or email below.',
     };
   }
 
   const controller = new AbortController();
-  const timeoutId = globalThis.setTimeout(() => controller.abort(), 15_000);
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), 16_000);
 
   try {
-    const targetUrl = accessKey ? 'https://api.web3forms.com/submit' : endpoint;
-    const payload = accessKey
+    const useEndpoint = Boolean(endpoint);
+    const targetUrl = useEndpoint ? endpoint : 'https://api.web3forms.com/submit';
+    const payload = useEndpoint
       ? {
+          name: values.name.trim(),
+          email: values.email.trim(),
+          subject: values.subject.trim(),
+          message: values.message.trim(),
+          website: '',
+        }
+      : {
           access_key: accessKey,
           name: values.name.trim(),
           email: values.email.trim(),
           subject: `[Portfolio] ${values.subject.trim()}`,
           message: values.message.trim(),
           botcheck: '',
-        }
-      : {
-          name: values.name.trim(),
-          email: values.email.trim(),
-          subject: values.subject.trim(),
-          message: values.message.trim(),
-          _subject: `[Portfolio] ${values.subject.trim()}`,
-          _replyto: values.email.trim(),
         };
 
     const response = await fetchImpl(targetUrl, {
@@ -120,43 +120,65 @@ export async function deliverContactMessage(
     });
 
     const data = (await response.json().catch(() => null)) as
-      | { success?: boolean | string; ok?: boolean; message?: string; error?: string }
+      | {
+          ok?: boolean;
+          delivered?: boolean;
+          success?: boolean | string;
+          code?: string;
+          message?: string;
+          error?: string;
+        }
       | null;
 
+    if (data?.code === 'NOT_CONFIGURED') {
+      return {
+        status: 'not_configured',
+        detail:
+          data.error ||
+          'WiseWap server credentials are not configured yet on the backend. Use email or direct WhatsApp chat below.',
+      };
+    }
+
     const rawMessage =
-      typeof data?.message === 'string'
-        ? data.message
-        : typeof data?.error === 'string'
-          ? data.error
+      typeof data?.error === 'string'
+        ? data.error
+        : typeof data?.message === 'string'
+          ? data.message
           : '';
 
     const isConfirmed =
       response.ok &&
-      Boolean(data && (data.success === true || data.success === 'true' || data.ok === true));
+      Boolean(
+        data &&
+          (data.delivered === true ||
+            data.ok === true ||
+            data.success === true ||
+            data.success === 'true')
+      );
 
     if (!isConfirmed) {
       return {
         status: 'error',
         detail:
           rawMessage ||
-          `Delivery failed (HTTP ${response.status}). Your message was preserved below—please send via email or WhatsApp directly.`,
+          `Delivery unavailable right now (HTTP ${response.status}). Your message is preserved—please use email or WhatsApp below.`,
       };
     }
 
     return {
       status: 'delivered',
-      detail: rawMessage || 'Message delivered.',
+      detail: rawMessage || 'Message delivered to Besong via WiseWap WhatsApp.',
     };
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {
       return {
         status: 'error',
-        detail: 'Request timed out. Your message is preserved—please send via email or WhatsApp directly.',
+        detail: 'Request timed out. Your message is preserved—please use email or WhatsApp below.',
       };
     }
     return {
       status: 'error',
-      detail: 'Network error while sending. Your message is preserved—please send via email or WhatsApp directly.',
+      detail: 'Network error while reaching the contact backend. Please use email or WhatsApp below.',
     };
   } finally {
     globalThis.clearTimeout(timeoutId);

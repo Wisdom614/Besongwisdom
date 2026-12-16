@@ -17,15 +17,11 @@ const CONTACT_CONFIG = {
   whatsappUrl: 'https://wa.me/237671657357',
   /** Example: 'https://linkedin.com/in/your-profile' */
   linkedinUrl: '',
-  /** Example: 'https://github.com/your-username' */
-  githubUrl: '',
-  /** Set VITE_WEB3FORMS_ACCESS_KEY in .env (or paste your key here) for direct inbox delivery */
+  githubUrl: 'https://github.com/Wisdom614',
+  /** Optional Web3Forms key if using client-side email fallback */
   web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '',
-  /** Or set VITE_FORMSPREE_ENDPOINT / VITE_CONTACT_ENDPOINT in .env (e.g. https://formspree.io/f/xxxx) */
-  formEndpoint:
-    import.meta.env.VITE_FORMSPREE_ENDPOINT ??
-    import.meta.env.VITE_CONTACT_ENDPOINT ??
-    '',
+  /** Defaults to the Vercel serverless WiseWap WhatsApp backend (/api/contact) */
+  formEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT ?? '/api/contact',
 };
 
 /**
@@ -125,7 +121,7 @@ export const PROFILE = {
       {
         id: 'github',
         label: 'GitHub',
-        handle: 'WiseDev',
+        handle: '@Wisdom614',
         actionLabel: 'VIEW GITHUB ↗',
         url: CONTACT_CONFIG.githubUrl,
         placeholderHint: 'Set githubUrl in src/data/profile.ts',

@@ -84,8 +84,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     primaryImageSrc: '/assets/projects/wisewap-main.jpg',
     detailImageSrc: '/assets/projects/wisewap-detail.jpg',
     repoUrl: '',
-    liveUrl: '',
-    linksNote: 'Live walkthrough & architecture demo available on request.',
+    liveUrl: 'https://wisewap.xyz/',
+    linksNote: 'Live platform available at wisewap.xyz.',
   },
   {
     id: 'krenox',
