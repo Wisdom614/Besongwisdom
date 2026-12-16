@@ -1,0 +1,53 @@
+:root {
+  /* Chromatic Polarity — 90 / 8 / 2 Discipline */
+  --bg-void: #060607;
+  --bg-slate: #111114;
+  --bg-bone: #eae6dc;
+
+  --ink-bone: #eae6dc;
+  --ink-charcoal: #0d0d0f;
+  --ink-ash: #a8a49b;
+  --ink-ash-light: #3f3d38;
+
+  /* Strict 2% Surgical Kinetic Signal */
+  --signal-sulfur: #d9ff00;
+
+  /* Architectural Hairlines */
+  --hairline-dark: rgba(234, 230, 220, 0.14);
+  --hairline-light: rgba(13, 13, 15, 0.14);
+  --hairline-sulfur: rgba(217, 255, 0, 0.35);
+
+  /* Typography Families */
+  --font-display: 'Syne', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Fluid Type Scales */
+  --text-monumental: clamp(3.4rem, 12.2vw, 13.5rem);
+  --text-chapter: clamp(2.4rem, 7.2vw, 7.4rem);
+  --text-manifesto: clamp(1.6rem, 4.1vw, 4.35rem);
+  --text-ledger: clamp(1.5rem, 3.6vw, 3.75rem);
+  --text-body: clamp(1.02rem, 1.14vw, 1.16rem);
+  --text-mono: clamp(0.72rem, 0.82vw, 0.84rem);
+
+  /* Signature Motion Easings */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Layout Rhythm & Safe Area */
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);
+  --hud-pad: clamp(1rem, 2.4vw, 2rem);
+
+  /* Explicit Z-Index Stack */
+  --z-base: 1;
+  --z-curtain-cover: 10;
+  --z-hud: 40;
+  --z-floating-stage: 45;
+  --z-overlay: 55;
+  --z-monograph: 60;
+  --z-inquiry: 70;
+  --z-aperture: 80;
+  --z-grain: 90;
+  --z-cursor: 100;
+}

@@ -1,0 +1,191 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--ink-bone);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--ink-bone);
+  min-height: 100dvh;
+  overflow-x: clip;
+  line-height: 1.45;
+}
+
+#root {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Custom optical cursor active only on fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.has-optical-cursor,
+  body.has-optical-cursor * {
+    cursor: none !important;
+  }
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal-sulfur);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: var(--hud-pad);
+  z-index: 120;
+  padding: 0.7rem 1.1rem;
+  background-color: var(--bg-void);
+  color: var(--signal-sulfur);
+  border: 1px solid var(--signal-sulfur);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: top 0.18s ease;
+}
+
+.skip-link:focus {
+  top: var(--hud-pad);
+}
+
+/* Typographic Utility Roles */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-telemetry {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural Badges — Surgical Sulfur over Pitch Black */
+.pill-telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.72rem;
+  background-color: var(--bg-void);
+  color: var(--signal-sulfur);
+  border: 1px solid rgba(217, 255, 0, 0.25);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dot-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--signal-sulfur);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes pulseLive {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(0.72);
+  }
+}
+
+.dot-live--pulse {
+  animation: pulseLive 2.2s ease-in-out infinite;
+}
+
+/* Reduced Motion Global Guardrail */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .dot-live--pulse {
+    animation: none;
+  }
+
+  .story-word,
+  .story-bio-block,
+  .approach-stage {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
